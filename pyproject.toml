@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mg-dgt"
+version = "1.0.0"
+description = "Motion-Guided Dynamic Graph Construction with Kinematic-Aware Transformer for Skeleton Action Recognition"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "Kabul Khudaybergenov", email = "q.xudaybergenov@kiut.uz" },
+    { name = "Avazjon Marakhimov" },
+]
+keywords = [
+    "skeleton action recognition",
+    "graph neural network",
+    "transformer",
+    "dynamic graph",
+    "NTU RGB+D",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "torch>=2.0",
+    "numpy>=1.23",
+]
+
+[project.optional-dependencies]
+yaml = ["pyyaml>=6.0"]
+profile = ["fvcore>=0.1.5"]
+dev = ["pytest>=7.0", "pyyaml>=6.0", "fvcore>=0.1.5"]
+
+[project.scripts]
+mg-dgt = "mgdgt.cli:main"
+
+[project.urls]
+Repository = "https://github.com/Kabul-Khudaybergenov/MG-DGT"
+
+[tool.setuptools]
+packages = ["mgdgt", "mgdgt.datasets"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py39"

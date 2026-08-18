@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+.venv/
+venv/
+env/
+
+# Testing and tooling
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Datasets and preprocessed archives (obtain NTU RGB+D from the ROSE Lab)
+data/
+*.skeleton
+*.npz
+*.npy
+!tests/**/*.npz
+
+# Training artefacts
+runs/
+results/
+*.pt
+*.pth
+*.ckpt
+*.log
+history.jsonl
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

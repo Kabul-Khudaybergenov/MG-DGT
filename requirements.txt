@@ -1,0 +1,8 @@
+# Core dependencies
+torch>=2.0
+numpy>=1.23
+
+# Optional
+pyyaml>=6.0      # full YAML syntax for configs (a fallback parser covers the shipped ones)
+fvcore>=0.1.5    # FLOP counting for `python main.py profile`
+pytest>=7.0      # test suite

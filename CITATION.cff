@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite both the software and the paper."
+title: "MG-DGT: Motion-Guided Dynamic Graph Transformer for Skeleton Action Recognition"
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/Kabul-Khudaybergenov/MG-DGT"
+authors:
+  - family-names: Khudaybergenov
+    given-names: Kabul
+    orcid: "https://orcid.org/0000-0001-8143-625X"
+    affiliation: "Department of Applied Informatics, Kimyo International University in Tashkent"
+    email: q.xudaybergenov@kiut.uz
+  - family-names: Marakhimov
+    given-names: Avazjon
+    orcid: "https://orcid.org/0000-0003-3735-6855"
+    affiliation: "Department of Information Processing and Management Systems, Tashkent State Technical University"
+keywords:
+  - skeleton-based action recognition
+  - dynamic graph construction
+  - graph attention network
+  - transformer
+  - NTU RGB+D
+preferred-citation:
+  type: article
+  title: "Motion-Guided Dynamic Graph Construction with Kinematic-Aware Transformer for Skeleton Action Recognition"
+  journal: "Applied Sciences"
+  year: 2026
+  authors:
+    - family-names: Khudaybergenov
+      given-names: Kabul
+      orcid: "https://orcid.org/0000-0001-8143-625X"
+    - family-names: Marakhimov
+      given-names: Avazjon
+      orcid: "https://orcid.org/0000-0003-3735-6855"

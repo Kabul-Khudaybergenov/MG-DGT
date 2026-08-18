@@ -1,0 +1,41 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          # CPU-only build keeps the runner small; the tests do not need a GPU.
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install numpy pytest pyyaml
+          pip install -e .
+
+      - name: Run the test suite
+        run: python -m pytest tests -q
+
+      - name: Smoke-test the CLI on synthetic data
+        run: |
+          python main.py demo --epochs 2 --device cpu
+          python main.py profile --dataset synthetic --seq-len 16 --runs 5 --warmup 2 --device cpu
+          python scripts/run_ablations.py --study loo --dry-run

@@ -1,0 +1,51 @@
+# NTU RGB+D 60, Cross-View
+# Operating point of Section 4.3 of the paper: T=64, H=8 GAT heads, d_out=128,
+# L=8 Transformer layers, D=256, Adam at 1e-4, batch size 32, 100 epochs,
+# Gumbel temperature annealed linearly from 1.0 to 0.1.
+
+model:
+  num_classes: 60
+  num_joints: 25
+  num_persons: 2
+  graph: motion_guided
+  edge_hidden: 64
+  tau_start: 1.0
+  tau_end: 0.1
+  edge_threshold: 0.5
+  use_gumbel: true
+  use_velocity: true
+  use_limb_angles: true
+  use_gat: true
+  gat_layers: 1
+  gat_heads: 8
+  gat_out_dim: 128
+  use_transformer: true
+  embed_dim: 256
+  depth: 8
+  num_heads: 8
+  mlp_ratio: 4
+  dropout: 0.1
+  person_fusion: max
+
+data:
+  dataset: ntu60
+  split: xview
+  data_path: data/ntu60.npz
+  seq_len: 64
+  fps: 30.0
+  time_scale: normalised
+  centre_joint: 1
+  num_workers: 4
+
+train:
+  epochs: 100
+  batch_size: 32
+  lr: 1.0e-4
+  weight_decay: 0.0
+  optimizer: adam
+  scheduler: none
+  seed: 1
+  device: cuda
+  out_dir: runs/ntu60_xview
+  log_interval: 50
+  eval_interval: 1
